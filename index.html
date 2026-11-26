@@ -1,533 +1,992 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anandhidha | AI & Data Science Portfolio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
+    <meta
+        name="description"
+        content="Anandhidha's portfolio — BCA student focused on Artificial Intelligence, Machine Learning, Data Science and Python development."
+    >
 
-body {
-    font-family: 'Segoe UI', sans-serif;
-    background: #0b0b12;
-    color: #f5f5f5;
-    line-height: 1.6;
-}
+    <title>Anandhidha | Aspiring AI/ML Engineer</title>
 
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 8%;
-    background: #11111b;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
+    <style>
+        :root {
+            --background: #0b0b12;
+            --surface: #11111b;
+            --card: #151522;
+            --border: #29283a;
+            --purple: #a78bfa;
+            --purple-light: #c4b5fd;
+            --text: #f5f5f5;
+            --muted: #aaaab8;
+            --content-width: 1120px;
+        }
 
-.logo {
-    font-size: 23px;
-    font-weight: bold;
-    color: #b69cff;
-    letter-spacing: 2px;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 22px;
-    font-size: 14px;
-}
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+        }
 
-nav a:hover {
-    color: #b69cff;
-}
+        a {
+            color: var(--purple-light);
+        }
 
-section {
-    padding: 85px 10%;
-}
+        a:focus-visible {
+            outline: 2px solid var(--purple-light);
+            outline-offset: 5px;
+        }
 
-.hero {
-    min-height: 85vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
+        .container {
+            width: min(100% - 40px, var(--content-width));
+            margin: 0 auto;
+        }
 
-.hero h1 {
-    font-size: clamp(38px, 7vw, 65px);
-    margin-bottom: 15px;
-}
+        /* HEADER */
 
-.hero h1 span {
-    color: #b69cff;
-}
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(17, 17, 27, 0.96);
+            border-bottom: 1px solid rgba(167, 139, 250, 0.12);
+            backdrop-filter: blur(12px);
+        }
 
-.hero h2 {
-    color: #c5b7e9;
-    font-size: 23px;
-    font-weight: 400;
-}
+        .header-inner {
+            width: min(100% - 40px, var(--content-width));
+            min-height: 76px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
 
-.hero p {
-    color: #aaa;
-    max-width: 600px;
-    margin: 20px 0;
-}
+        .logo {
+            color: var(--purple-light);
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
 
-.btn {
-    display: inline-block;
-    background: #a78bfa;
-    color: #111;
-    padding: 12px 25px;
-    border-radius: 7px;
-    text-decoration: none;
-    font-weight: bold;
-    margin-top: 12px;
-}
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
 
-.btn:hover {
-    background: #c4b5fd;
-}
+        nav a {
+            color: #e5e1ef;
+            font-size: 13px;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
 
-.section-title {
-    font-size: 32px;
-    color: #b69cff;
-    margin-bottom: 25px;
-}
+        nav a:hover {
+            color: var(--purple-light);
+        }
 
-.content {
-    color: #c2c2cc;
-    max-width: 850px;
-}
+        /* GENERAL SECTIONS */
 
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 20px;
-}
+        section {
+            padding: 90px 0;
+            scroll-margin-top: 90px;
+        }
 
-.card {
-    background: #151522;
-    border: 1px solid #29283a;
-    padding: 22px;
-    border-radius: 12px;
-    transition: 0.3s;
-}
+        .section-heading {
+            margin-bottom: 30px;
+        }
 
-.card:hover {
-    transform: translateY(-5px);
-    border-color: #a78bfa;
-}
+        .section-label {
+            color: var(--purple-light);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
 
-.card h3 {
-    color: #c4b5fd;
-    margin-bottom: 10px;
-}
+        .section-title {
+            color: var(--text);
+            font-size: clamp(28px, 4vw, 38px);
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
 
-.card p, .card li {
-    color: #aaa;
-    font-size: 14px;
-}
+        .section-intro {
+            color: var(--muted);
+            max-width: 720px;
+        }
 
-.card ul {
-    padding-left: 18px;
-}
+        /* HOMEPAGE */
 
-.cert {
-    margin-bottom: 16px;
-}
+        .hero {
+            min-height: 82vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 100px 0;
+        }
 
-.cert strong {
-    color: #eee;
-}
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 440px;
+            height: 440px;
+            top: 5%;
+            right: -180px;
+            background: rgba(139, 92, 246, 0.12);
+            filter: blur(100px);
+            border-radius: 50%;
+            pointer-events: none;
+        }
 
-.cert small {
-    display: block;
-    color: #a78bfa;
-    margin-top: 4px;
-}
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 850px;
+        }
 
-a {
-    color: #b69cff;
-}
+        .hero-tag {
+            color: var(--purple-light);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 22px;
+        }
 
-.contact-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-    margin-top: 20px;
-}
+        .hero h1 {
+            font-size: clamp(42px, 8vw, 76px);
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+        }
 
-.contact-links a {
-    text-decoration: none;
-    border: 1px solid #a78bfa;
-    padding: 10px 18px;
-    border-radius: 7px;
-}
+        .hero h1 span {
+            display: block;
+            color: var(--purple-light);
+        }
 
-.contact-links a:hover {
-    background: #a78bfa;
-    color: #111;
-}
+        .hero h2 {
+            color: #ded4fa;
+            font-size: clamp(20px, 3vw, 29px);
+            font-weight: 500;
+            margin-bottom: 22px;
+        }
 
-footer {
-    text-align: center;
-    padding: 25px;
-    background: #11111b;
-    color: #888;
-    font-size: 13px;
-}
+        .hero-description {
+            color: var(--muted);
+            max-width: 650px;
+            font-size: 17px;
+            margin-bottom: 32px;
+        }
 
-@media(max-width: 700px) {
-    header {
-        flex-direction: column;
-        gap: 15px;
-    }
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
 
-    nav {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
-    }
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition:
+                transform 0.2s ease,
+                background 0.2s ease,
+                border-color 0.2s ease;
+        }
 
-    nav a {
-        margin: 0;
-    }
+        .button:hover {
+            transform: translateY(-3px);
+        }
 
-    section {
-        padding: 65px 7%;
-    }
-}
-</style>
+        .button-primary {
+            color: #11111b;
+            background: var(--purple);
+            border: 1px solid var(--purple);
+        }
+
+        .button-primary:hover {
+            background: var(--purple-light);
+            border-color: var(--purple-light);
+        }
+
+        .button-secondary {
+            color: var(--purple-light);
+            background: transparent;
+            border: 1px solid #6e5b9d;
+        }
+
+        .button-secondary:hover {
+            background: rgba(167, 139, 250, 0.1);
+        }
+
+        /* ABOUT */
+
+        .about-panel {
+            max-width: 850px;
+        }
+
+        .about-panel p {
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .about-panel p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* SKILLS */
+
+        .skill-groups {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 48px;
+            row-gap: 30px;
+        }
+
+        .skill-group {
+            min-width: 0;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .skill-group h3 {
+            color: var(--purple-light);
+            font-size: 17px;
+            margin-bottom: 14px;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            padding: 6px 10px;
+            color: #d9d0f5;
+            background: rgba(167, 139, 250, 0.09);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        /* GENERAL CARDS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            min-width: 0;
+            padding: 24px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            transition:
+                transform 0.25s ease,
+                border-color 0.25s ease,
+                background 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #7863b5;
+            background: #191927;
+        }
+
+        .card h3 {
+            color: var(--purple-light);
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .card p,
+        .card li {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .card ul {
+            padding-left: 19px;
+        }
+
+        .card li {
+            margin-bottom: 5px;
+        }
+
+        .card li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* EDUCATION */
+
+        .education-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .education-card p {
+            margin-bottom: 5px;
+        }
+
+        .education-card .education-year {
+            color: var(--purple-light);
+            margin-top: 12px;
+        }
+
+        /* CERTIFICATIONS */
+
+        .cert-card {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .cert-card h3 {
+            font-size: 16px;
+            margin-bottom: 0;
+        }
+
+        .cert-provider {
+            color: var(--purple-light) !important;
+            font-size: 12px !important;
+        }
+
+        /* PROJECTS */
+
+        .project-card {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(250px, 0.8fr);
+            gap: 32px;
+            padding: 32px;
+        }
+
+        .project-eyebrow {
+            color: var(--purple-light) !important;
+            font-size: 12px !important;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .project-card h3 {
+            font-size: 26px;
+            margin-bottom: 14px;
+        }
+
+        .project-card .project-description {
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .project-details h4 {
+            color: #e9e2fa;
+            font-size: 14px;
+            margin: 18px 0 8px;
+        }
+
+        .project-details ul {
+            padding-left: 19px;
+        }
+
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .project-links a {
+            display: inline-block;
+            padding: 9px 15px;
+            color: var(--purple-light);
+            border: 1px solid #6e5b9d;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .project-links a:hover {
+            background: rgba(167, 139, 250, 0.12);
+        }
+
+        .project-side {
+            padding: 24px;
+            background: #10101a;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .project-side h4 {
+            color: var(--purple-light);
+            margin-bottom: 12px;
+        }
+
+        .project-side p {
+            margin-bottom: 10px;
+        }
+
+        .project-side p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* CONTACT */
+
+        .contact-panel {
+            padding: 32px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .contact-panel p {
+            color: var(--muted);
+            max-width: 700px;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .contact-links a {
+            display: inline-block;
+            padding: 10px 17px;
+            color: var(--purple-light);
+            border: 1px solid #6e5b9d;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .contact-links a:hover {
+            background: rgba(167, 139, 250, 0.12);
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 25px 20px;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            color: #888;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .header-inner {
+                flex-direction: column;
+                justify-content: center;
+                padding: 18px 0;
+                gap: 12px;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 12px 18px;
+            }
+
+            .project-card {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container,
+            .header-inner {
+                width: min(100% - 32px, var(--content-width));
+            }
+
+            section {
+                padding: 65px 0;
+            }
+
+            .hero {
+                min-height: 75vh;
+                padding: 75px 0;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .hero-description {
+                font-size: 15px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero-buttons .button {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .skill-groups {
+                grid-template-columns: 1fr;
+                row-gap: 22px;
+            }
+
+            .contact-panel,
+            .project-card {
+                padding: 22px;
+            }
+
+            .project-side {
+                padding: 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo">ANANDHIDHA.</div>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#education">Education</a>
-        <a href="#certifications">Certifications</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-    </nav>
-</header>
+    <!-- HEADER -->
+    <header>
+        <div class="header-inner">
+            <a class="logo" href="#home">ANANDHIDHA.</a>
 
-<!-- HOME -->
-<section class="hero" id="home">
-    <h2>Hello, I'm</h2>
-    <h1><span>ANANDHIDHA</span></h1>
-    <h2>BCA Student | AI & Data Science Enthusiast</h2>
-
-    <p>
-        Exploring Artificial Intelligence, Machine Learning and Data Science.
-        Passionate about learning new technologies, developing technical
-        skills and building a career in the world of AI.
-    </p>
-
-    <a class="btn" href="#about">Explore My Portfolio</a>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-    <h2 class="section-title">About Me</h2>
-
-    <p class="content">
-        I am a Bachelor of Computer Applications student at Yenepoya
-        (Deemed to be University), Mangalore, specializing in Artificial
-        Intelligence and Data Science.
-
-        I am interested in Artificial Intelligence, Machine Learning,
-        Python programming and Data Analytics. I continuously work on
-        improving my technical knowledge through online courses,
-        certifications and practical learning.
-
-        My goal is to gain industry experience and build a successful
-        career in the technology field.
-    </p>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-    <h2 class="section-title">Skills & Learning Areas</h2>
-
-    <div class="cards">
-
-        <div class="card">
-            <h3>Programming</h3>
-            <ul>
-                <li>Python</li>
-                <li>SQL</li>
-                <li>R Programming</li>
-            </ul>
+            <nav aria-label="Main navigation">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#education">Education</a>
+                <a href="#certifications">Certifications</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </nav>
         </div>
+    </header>
 
-        <div class="card">
-            <h3>Artificial Intelligence</h3>
-            <ul>
-                <li>AI Fundamentals</li>
-                <li>Azure AI Fundamentals</li>
-                <li>Neural Networks</li>
-            </ul>
-        </div>
+    <main>
 
-        <div class="card">
-            <h3>Machine Learning</h3>
-            <ul>
-                <li>Machine Learning Concepts</li>
-                <li>Neural Network Fundamentals</li>
-                <li>Machine Learning with Neural Networks</li>
-            </ul>
-        </div>
+        <!-- HOME -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <p class="hero-tag">WELCOME TO MY PORTFOLIO</p>
 
-        <div class="card">
-            <h3>Data Science & Analytics</h3>
-            <ul>
-                <li>Data Analysis</li>
-                <li>Python for Data Science</li>
-                <li>Data Handling</li>
-                <li>Pandas & NumPy</li>
-            </ul>
-        </div>
+                    <h1>
+                        Hi, I'm
+                        <span>ANANDHIDHA</span>
+                    </h1>
 
-        <div class="card">
-            <h3>Database</h3>
-            <ul>
-                <li>SQL</li>
-                <li>Relational Database Fundamentals</li>
-            </ul>
-        </div>
+                    <h2>Aspiring AI/ML Engineer</h2>
 
-        <div class="card">
-            <h3>Cloud & Microsoft Azure</h3>
-            <ul>
-                <li>Azure AI Fundamentals</li>
-                <li>Azure Data Fundamentals</li>
-            </ul>
-        </div>
+                    <p class="hero-description">
+                        BCA student specializing in Artificial Intelligence
+                        and Data Science. I’m building practical skills in
+                        Python, Machine Learning and Data Analytics through
+                        projects and continuous learning.
+                    </p>
 
-        <div class="card">
-            <h3>Image Processing</h3>
-            <ul>
-                <li>Image Segmentation</li>
-                <li>Image Filtering</li>
-                <li>Region Analysis</li>
-            </ul>
-        </div>
+                    <div class="hero-buttons">
+                        <a class="button button-primary" href="#projects">
+                            View My Projects
+                        </a>
 
-        <div class="card">
-            <h3>Tools & Technologies</h3>
-            <ul>
-                <li>Linux Commands</li>
-                <li>Shell Scripting</li>
-                <li>Jupyter Notebook</li>
-                <li>VS Code</li>
-                <li>GitHub</li>
-            </ul>
-        </div>
-
-    </div>
-</section>
-
-<!-- EDUCATION -->
-<section id="education">
-    <h2 class="section-title">Education</h2>
-
-    <div class="cards">
-        <div class="card">
-            <h3>Bachelor of Computer Applications</h3>
-            <p>Yenepoya (Deemed to be University)</p>
-            <p>Mangalore, Karnataka</p>
-            <p>Specialization: AI & Data Science</p>
-            <p>Expected Graduation: 2027</p>
-        </div>
-
-        <div class="card">
-            <h3>Higher Secondary Education</h3>
-            <p>Palora HSS, Kerala</p>
-            <p>Kerala State Board | 2024</p>
-            <p>Percentage: 74%</p>
-        </div>
-
-        <div class="card">
-            <h3>SSLC</h3>
-            <p>Palora HSS, Kerala</p>
-            <p>Kerala State Board | 2023</p>
-            <p>Percentage: 92%</p>
-        </div>
-    </div>
-</section>
-
-<!-- CERTIFICATIONS -->
-<section id="certifications">
-    <h2 class="section-title">Certifications</h2>
-
-    <div class="cards">
-
-        <div class="card cert">
-            <strong>Microsoft Certified: Azure Data Fundamentals</strong>
-            <small>Issued by Microsoft</small>
-        </div>
-
-        <div class="card cert">
-            <strong>Microsoft Certified: Azure AI Fundamentals</strong>
-            <small>Issued by Microsoft</small>
-        </div>
-
-        <div class="card cert">
-            <strong>Data Analysis with R Programming</strong>
-            <small>Issued by Google | Coursera</small>
-        </div>
-
-        <div class="card cert">
-            <strong>Introduction to Artificial Intelligence (AI)</strong>
-            <small>Issued by IBM | Coursera</small>
-        </div>
-
-        <div class="card cert">
-            <strong>Machine Learning with Neural Networks</strong>
-            <small>Issued by Dartmouth College | Coursera</small>
-        </div>
-
-        <div class="card cert">
-            <strong>Image Segmentation, Filtering, and Region Analysis</strong>
-            <small>Issued by MathWorks | Coursera</small>
-        </div>
-
-        <div class="card cert">
-            <strong>Python for Data Science, AI & Development</strong>
-            <small>Issued by IBM | Coursera</small>
-        </div>
-
-        <div class="card cert">
-            <strong>Python Project for Data Science</strong>
-            <small>Issued by IBM | Coursera</small>
-        </div>
-
-        <div class="card cert">
-            <strong>The Structured Query Language (SQL)</strong>
-            <small>Issued by University of Colorado Boulder | Coursera</small>
-        </div>
-
-        <div class="card cert">
-            <strong>Linux Commands & Shell Scripting Essentials V2</strong>
-            <small>Issued by Coursera | Authorized by IBM</small>
-        </div>
-
-        <div class="card cert">
-            <strong>Introduction to Neural Networks</strong>
-            <small>Coursera course</small>
-        </div>
-
-        <div class="card cert">
-            <strong>Introduction to Relational Databases</strong>
-            <small>Coursera course</small>
-        </div>
-
-    </div>
-</section>
-
-
-<!-- PROJECTS -->
-<section id="projects">
-    <h2 class="section-title">Projects</h2>
-
-    <div class="cards">
-
-        <div class="card">
-            <h3>ROOMIEMATCH</h3>
-
-            <p>
-                A full-stack roommate discovery and accommodation
-                platform that helps users explore room listings,
-                discover potential roommates, manage profiles
-                and connect with others.
-            </p>
-
-            <br>
-
-            <p><strong>Technologies:</strong></p>
-
-            <p>
-                Python · Flask · SQLAlchemy · SQL ·
-                HTML · CSS · JavaScript
-            </p>
-
-            <br>
-
-            <p><strong>Key Features:</strong></p>
-
-            <ul>
-                <li>User authentication and profile management</li>
-                <li>Room listings and accommodation search</li>
-                <li>Roommate discovery and matching</li>
-                <li>Connections and messaging</li>
-                <li>Personalized dashboard and notifications</li>
-            </ul>
-
-            <br>
-
-            <div class="contact-links">
-                <a href="https://github.com/Anandhidhashaji/ROOMIEMATCH"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    GitHub
-                </a>
-
-                <!-- Replace with your actual Render URL -->
-                <a href="https://roomiematch-pgua.onrender.com/dashboard"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Live Demo
-                </a>
+                        <a class="button button-secondary" href="#contact">
+                            Contact Me
+                        </a>
+                    </div>
+                </div>
             </div>
+        </section>
 
-        </div>
+        <!-- ABOUT -->
+        <section id="about">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-label">A little about me</p>
+                    <h2 class="section-title">About Me</h2>
+                </div>
 
-    </div>
-</section>
+                <div class="about-panel">
+                    <p>
+                        I am a Bachelor of Computer Applications student at
+                        Yenepoya (Deemed to be University), Mangalore,
+                        specializing in Artificial Intelligence and Data Science.
+                    </p>
 
+                    <p>
+                        I am interested in Python programming, Machine Learning,
+                        Artificial Intelligence and Data Analytics. I enjoy
+                        learning how technology can be used to understand data
+                        and build useful applications.
+                    </p>
 
-<!-- CONTACT -->
-<section id="contact">
-    <h2 class="section-title">Let's Connect</h2>
+                    <p>
+                        Through coursework, online learning and practical
+                        projects, I am developing my technical foundation and
+                        working toward a career in AI/ML engineering.
+                    </p>
+                </div>
+            </div>
+        </section>
 
-    <p class="content">
-        I am open to learning opportunities, internships,
-        collaborations and connecting with professionals
-        in the technology industry.
-    </p>
+        <!-- SKILLS -->
+        <section id="skills">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-label">What I'm learning</p>
+                    <h2 class="section-title">Skills & Learning Areas</h2>
+                    <p class="section-intro">
+                        My current technical skills and areas of study.
+                    </p>
+                </div>
 
-    <div class="contact-links">
-        <a href="https://linkedin.com/in/anandhidha-shaji-880912437"
-           target="_blank">LinkedIn</a>
+                <div class="skill-groups">
 
-        <a href="https://github.com/Anandhidhashaji"
-           target="_blank">GitHub</a>
+                    <div class="skill-group">
+                        <h3>Programming & Tools</h3>
+                        <div class="skill-list">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">SQL</span>
+                            <span class="skill-tag">R</span>
+                            <span class="skill-tag">Linux</span>
+                            <span class="skill-tag">Shell Scripting</span>
+                            <span class="skill-tag">Jupyter Notebook</span>
+                            <span class="skill-tag">VS Code</span>
+                            <span class="skill-tag">GitHub</span>
+                        </div>
+                    </div>
 
-        <a href="https://www.credly.com/users/anandhidha"
-           target="_blank">Credly</a>
-    </div>
-</section>
+                    <div class="skill-group">
+                        <h3>AI & Machine Learning</h3>
+                        <div class="skill-list">
+                            <span class="skill-tag">AI Fundamentals</span>
+                            <span class="skill-tag">Neural Networks</span>
+                            <span class="skill-tag">ML Concepts</span>
+                            <span class="skill-tag">Model Evaluation</span>
+                            <span class="skill-tag">Azure AI</span>
+                        </div>
+                    </div>
 
-<footer>
-    © 2026 ANANDHIDHA | AI & Data Science Portfolio
-</footer>
+                    <div class="skill-group">
+                        <h3>Data Science & Databases</h3>
+                        <div class="skill-list">
+                            <span class="skill-tag">Data Analysis</span>
+                            <span class="skill-tag">Pandas</span>
+                            <span class="skill-tag">NumPy</span>
+                            <span class="skill-tag">Data Handling</span>
+                            <span class="skill-tag">Relational Databases</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group">
+                        <h3>Other Learning Areas</h3>
+                        <div class="skill-list">
+                            <span class="skill-tag">Azure Data Fundamentals</span>
+                            <span class="skill-tag">Image Segmentation</span>
+                            <span class="skill-tag">Image Filtering</span>
+                            <span class="skill-tag">Region Analysis</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section id="education">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-label">Academic background</p>
+                    <h2 class="section-title">Education</h2>
+                </div>
+
+                <div class="cards">
+
+                    <div class="card education-card">
+                        <h3>Bachelor of Computer Applications</h3>
+                        <p>Yenepoya (Deemed to be University)</p>
+                        <p>Mangalore, Karnataka</p>
+                        <p>Specialization: AI & Data Science</p>
+                        <p class="education-year">Expected Graduation: 2027</p>
+                    </div>
+
+                    <div class="card education-card">
+                        <h3>Higher Secondary Education</h3>
+                        <p>Palora HSS, Kerala</p>
+                        <p>Kerala State Board</p>
+                        <p class="education-year">2024 · 74%</p>
+                    </div>
+
+                    <div class="card education-card">
+                        <h3>SSLC</h3>
+                        <p>Palora HSS, Kerala</p>
+                        <p>Kerala State Board</p>
+                        <p class="education-year">2023 · 92%</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CERTIFICATIONS -->
+        <section id="certifications">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-label">Courses & credentials</p>
+                    <h2 class="section-title">Certifications</h2>
+                    <p class="section-intro">
+                        Selected courses and credentials in AI, data science,
+                        programming and related technologies.
+                    </p>
+                </div>
+
+                <div class="cards">
+
+                    <div class="card cert-card">
+                        <h3>Microsoft Certified: Azure Data Fundamentals</h3>
+                        <p class="cert-provider">Microsoft</p>
+                    </div>
+
+                    <div class="card cert-card">
+                        <h3>Microsoft Certified: Azure AI Fundamentals</h3>
+                        <p class="cert-provider">Microsoft</p>
+                    </div>
+
+                    <div class="card cert-card">
+                        <h3>Data Analysis with R Programming</h3>
+                        <p class="cert-provider">Google · Coursera</p>
+                    </div>
+
+                    <div class="card cert-card">
+                        <h3>Introduction to Artificial Intelligence (AI)</h3>
+                        <p class="cert-provider">IBM · Coursera</p>
+                    </div>
+
+                    <div class="card cert-card">
+                        <h3>Machine Learning with Neural Networks</h3>
+                        <p class="cert-provider">Dartmouth College · Coursera</p>
+                    </div>
+
+                    <div class="card cert-card">
+                        <h3>Image Segmentation, Filtering, and Region Analysis</h3>
+                        <p class="cert-provider">MathWorks · Coursera</p>
+                    </div>
+
+                    <div class="card cert-card">
+                        <h3>Python for Data Science, AI & Development</h3>
+                        <p class="cert-provider">IBM · Coursera</p>
+                    </div>
+
+                    <div class="card cert-card">
+                        <h3>Python Project for Data Science</h3>
+                        <p class="cert-provider">IBM · Coursera</p>
+                    </div>
+
+                    <div class="card cert-card">
+                        <h3>The Structured Query Language (SQL)</h3>
+                        <p class="cert-provider">University of Colorado Boulder · Coursera</p>
+                    </div>
+
+                    <div class="card cert-card">
+                        <h3>Linux Commands & Shell Scripting Essentials V2</h3>
+                        <p class="cert-provider">Coursera · Authorized by IBM</p>
+                    </div>
+
+                    <div class="card cert-card">
+                        <h3>Introduction to Neural Networks</h3>
+                        <p class="cert-provider">Coursera course</p>
+                    </div>
+
+                    <div class="card cert-card">
+                        <h3>Introduction to Relational Databases</h3>
+                        <p class="cert-provider">Coursera course</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-label">What I've been building</p>
+                    <h2 class="section-title">Projects</h2>
+                    <p class="section-intro">
+                        Practical work that helps me develop my programming
+                        and application-building skills.
+                    </p>
+                </div>
+
+                <div class="cards">
+
+                    <article class="card project-card">
+                        <div class="project-details">
+                            <p class="project-eyebrow">Full-stack web application</p>
+
+                            <h3>ROOMIEMATCH</h3>
+
+                            <p class="project-description">
+                                A roommate discovery and accommodation platform
+                                that helps users explore room listings, discover
+                                potential roommates, manage profiles and connect
+                                with others.
+                            </p>
+
+                            <h4>Technologies</h4>
+                            <p>
+                                Python · Flask · SQLAlchemy · SQL · HTML · CSS · JavaScript
+                            </p>
+
+                            <h4>Key Features</h4>
+                            <ul>
+                                <li>User authentication and profile management</li>
+                                <li>Room listings and accommodation search</li>
+                                <li>Roommate discovery and matching</li>
+                                <li>Connections and messaging</li>
+                                <li>Dashboard and notifications</li>
+                            </ul>
+
+                            <div class="project-links">
+                                <a
+                                    href="https://github.com/Anandhidhashaji/ROOMIEMATCH"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    View GitHub Repository
+                                </a>
+
+                                <a
+                                    href="https://roomiematch-pgua.onrender.com/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    Open Live Demo
+                                </a>
+                            </div>
+                        </div>
+
+                        <aside class="project-side">
+                            <h4>Project Overview</h4>
+
+                            <p>
+                                <strong>Goal:</strong> Make it easier for users
+                                to find accommodation and connect with potential
+                                roommates.
+                            </p>
+
+                            <p>
+                                <strong>Focus:</strong> Full-stack development,
+                                database integration and user-facing features.
+                            </p>
+
+                            <p>
+                                <strong>My learning:</strong> Building and
+                                connecting the different parts of a web application.
+                            </p>
+                        </aside>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+            <div class="container">
+                <div class="contact-panel">
+                    <div class="section-heading">
+                        <p class="section-label">Get in touch</p>
+                        <h2 class="section-title">Let's Connect</h2>
+                    </div>
+
+                    <p>
+                        I am open to learning opportunities, internships,
+                        collaborations and connecting with professionals
+                        in the technology industry.
+                    </p>
+
+                    <div class="contact-links">
+                        <a
+                            href="https://linkedin.com/in/anandhidha-shaji-880912437"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            LinkedIn
+                        </a>
+
+                        <a
+                            href="https://github.com/Anandhidhashaji"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            GitHub
+                        </a>
+
+                        <a
+                            href="https://www.credly.com/users/anandhidha"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Credly
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 ANANDHIDHA · Portfolio
+    </footer>
 
 </body>
-</html>
-
-
-
+</html
